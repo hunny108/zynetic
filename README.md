@@ -17,11 +17,8 @@ npm run test:load
 ```
 
 ## How It Works
-
-```
 Telemetry → Redis Queue → Batch Write → PostgreSQL
-             (instant)      (500/3s)
-```
+(instant)      (500/3s)
 
 - Incoming data queues instantly in Redis
 - Background job flushes to PostgreSQL in batches
@@ -66,17 +63,13 @@ Efficiency = DC / AC × 100
 ## Production Scaling
 
 ```bash
-# Use all CPU cores
+# Use all CPU cores ( if you have more than 1 core)
 npm run start:cluster
-```
 
-## Future: Kafka for 100M+ Records
+Future: Kafka for 100M+ Records ( personal suggestion for the future)
 
 If data sources grow beyond current capacity:
-
-```
 Devices → Kafka Topics → Consumer Workers → Redis → PostgreSQL
-```
 
 Why Kafka:
 - Handles 1M+ msgs/sec
@@ -84,4 +77,4 @@ Why Kafka:
 - Multiple consumers
 - Replay capability
 
-Current Redis approach handles 14.4M/day easily. Kafka needed only if sources multiply 10x.
+Current Redis approach handles 14.4M/day easily kafka needed only if sources multiply 10x
